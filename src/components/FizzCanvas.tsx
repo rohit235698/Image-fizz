@@ -2,10 +2,9 @@ import PixelLayout from '../layout/PixelLayout'
 import { setImage } from '../service/PixelService';
 interface Props {
     image?: ImageData;
-    ready: boolean;
 }
-function FizzCanvas({ ready, image }: Props) {
-    if (!ready)
+function FizzCanvas({ image }: Props) {
+    if (!image)
         return null
     if (image) {
         setImage(image);

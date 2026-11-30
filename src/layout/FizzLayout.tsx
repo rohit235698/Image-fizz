@@ -5,7 +5,6 @@ import PopupComponent from '../components/Popup/PopupComponent';
 
 function FizzLayout() {
     const [image, setImage] = useState<ImageData>();
-    const [ready, setReady] = useState(false);
     const [show, showModal] = useState(false);
     const [active, setActive] = useState(false);
     const [msg, setMsg] = useState<string>();
@@ -13,7 +12,6 @@ function FizzLayout() {
         try {
             const img = await getImage(file);
             setImage(img);
-            setReady(true);
         } catch(error: unknown) {
             if (error instanceof Error) {
                 setMsg(error.message);
@@ -44,17 +42,17 @@ function FizzLayout() {
     }
     return (
         <div className='main-container'>
-            <div className={`container ${active ? 'active': ''}`} style={{ display: !ready ? 'flex': 'none'}}onDragEnter={onDragEnter} onDragLeave={onDragLeave} onDrop={onDrop}>
+            <div className={`container ${active ? 'active': ''}`} style={{ display: !image ? 'flex': 'none'}}onDragEnter={onDragEnter} onDragLeave={onDragLeave} onDrop={onDrop}>
                 <img className='container-icon' src={new URL(import.meta.url).origin.concat('/Image-fizz/upload.png')}></img>
                 <pre className='container-label'>Drag and drop your image here</pre>
-                { !ready && <div className='action-items'>
+                { !image && <div className='action-items'>
                     <label className='action'> Select Image
                         <input className='action' type='file' onChange={uploadImage} />
                     </label>
                 </div>
                 }
             </div>
-            <FizzCanvas image={image} ready={ready} />
+            <FizzCanvas image={image} />
             <PopupComponent show={show} msg={msg} onClose={onClose}/>
         </div>
     )
