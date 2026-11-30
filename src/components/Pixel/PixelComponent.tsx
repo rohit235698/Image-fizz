@@ -11,7 +11,7 @@ function PixelComponent({color, lvl, pos}: Props) {
   const [active, activate] = useState(true);
   const split = () => {
     if ((pos.he - pos.hs) > 1)
-      activate(false);
+        activate(false);
   }
   if (active) {
     return (
