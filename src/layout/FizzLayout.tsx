@@ -42,7 +42,7 @@ function FizzLayout() {
     }
     return (
         <div className='main-container'>
-            <div className={`container ${active ? 'active': ''}`} style={{ display: !image ? 'flex': 'none'}}onDragEnter={onDragEnter} onDragLeave={onDragLeave} onDrop={onDrop}>
+            <div className={`container ${active ? 'active': ''}`} style={{ display: !image ? 'flex': 'none'}} onDragEnter={onDragEnter} onDragLeave={onDragLeave} onDrop={onDrop}>
                 <img className='container-icon' src={new URL(import.meta.url).origin.concat('/Image-fizz/upload.png')}></img>
                 <pre className='container-label'>Drag and drop your image here</pre>
                 { !image && <div className='action-items'>
